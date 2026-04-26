@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinndrop Odds Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="hero bento-card">
+        <p class="eyebrow">Pinndrop</p>
+        <h1>League Odds Dashboard</h1>
+        <p class="subtitle">
+          Inspect market activity, probability shifts, and fixture-level prices with a responsive
+          bento grid built for Pinnacle league payloads.
+        </p>
+      </header>
+
+      <section class="kpi bento-card" aria-label="KPI summary">
+        <article>
+          <h2 id="leagueCount">0</h2>
+          <p>Leagues</p>
+        </article>
+        <article>
+          <h2 id="eventCount">0</h2>
+          <p>Events</p>
+        </article>
+        <article>
+          <h2 id="avgSpread">0.00</h2>
+          <p>Avg. Home Price</p>
+        </article>
+      </section>
+
+      <section class="markets bento-card" aria-label="Top markets">
+        <h2>Top Events by Liquidity</h2>
+        <ul id="eventList"></ul>
+      </section>
+
+      <section class="form-wrap bento-card" aria-label="Load league data">
+        <h2>Load League Snapshot</h2>
+        <form id="leagueForm">
+          <label for="leagueCode">League code</label>
+          <div class="row">
+            <input id="leagueCode" name="leagueCode" value="uefa-europa-league" required />
+            <button type="submit">Fetch</button>
+          </div>
+        </form>
+        <p class="hint">
+          Tip: run <code>python fetch_leagues.py --league-code &lt;code&gt; &gt; league.json</code> and
+          paste the JSON below.
+        </p>
+      </section>
+
+      <section class="json-input bento-card" aria-label="JSON input">
+        <h2>League JSON</h2>
+        <textarea
+          id="jsonInput"
+          spellcheck="false"
+          placeholder="Paste Pinnacle league response JSON here..."
+        ></textarea>
+      </section>
+
+      <section class="table-card bento-card" aria-label="Fixture table">
+        <h2>Fixture Prices</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Match</th>
+                <th>Home</th>
+                <th>Draw</th>
+                <th>Away</th>
+              </tr>
+            </thead>
+            <tbody id="fixtureTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
